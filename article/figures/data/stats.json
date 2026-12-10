@@ -1,0 +1,375 @@
+{
+ "search": {
+  "1": {
+   "classes": 1,
+   "max_depth": 1,
+   "max_limit": 1,
+   "deeper_than_limit": 0,
+   "max_size": 5,
+   "tree_nodes": 5,
+   "positions": 3,
+   "cpu_seconds": 0.0,
+   "leaves": {
+    "W1": 1,
+    "W4": 0,
+    "W2": 0,
+    "W2r": 0,
+    "W3": 1
+   },
+   "by_k": {
+    "1": {
+     "classes": 1,
+     "cpu_seconds": 0.001004934310913086,
+     "positions": 3
+    }
+   }
+  },
+  "2": {
+   "classes": 2,
+   "max_depth": 1,
+   "max_limit": 1,
+   "deeper_than_limit": 0,
+   "max_size": 11,
+   "tree_nodes": 16,
+   "positions": 21,
+   "cpu_seconds": 0.0,
+   "leaves": {
+    "W1": 2,
+    "W4": 3,
+    "W2": 1,
+    "W2r": 0,
+    "W3": 1
+   },
+   "by_k": {
+    "1": {
+     "classes": 1,
+     "cpu_seconds": 0.0,
+     "positions": 3
+    },
+    "2": {
+     "classes": 1,
+     "cpu_seconds": 0.0010037422180175781,
+     "positions": 18
+    }
+   }
+  },
+  "3": {
+   "classes": 5,
+   "max_depth": 3,
+   "max_limit": 2,
+   "deeper_than_limit": 2,
+   "max_size": 43,
+   "tree_nodes": 113,
+   "positions": 227,
+   "cpu_seconds": 0.0,
+   "leaves": {
+    "W1": 10,
+    "W4": 19,
+    "W2": 1,
+    "W2r": 8,
+    "W3": 6
+   },
+   "by_k": {
+    "1": {
+     "classes": 1,
+     "cpu_seconds": 0.0,
+     "positions": 3
+    },
+    "2": {
+     "classes": 1,
+     "cpu_seconds": 0.0028839111328125,
+     "positions": 50
+    },
+    "3": {
+     "classes": 3,
+     "cpu_seconds": 0.013479948043823242,
+     "positions": 174
+    }
+   }
+  },
+  "4": {
+   "classes": 15,
+   "max_depth": 7,
+   "max_limit": 4,
+   "deeper_than_limit": 11,
+   "max_size": 576,
+   "tree_nodes": 1433,
+   "positions": 9715,
+   "cpu_seconds": 0.5,
+   "leaves": {
+    "W1": 96,
+    "W4": 317,
+    "W2": 39,
+    "W2r": 56,
+    "W3": 40
+   },
+   "by_k": {
+    "1": {
+     "classes": 1,
+     "cpu_seconds": 0.0,
+     "positions": 1
+    },
+    "2": {
+     "classes": 2,
+     "cpu_seconds": 0.003352642059326172,
+     "positions": 51
+    },
+    "3": {
+     "classes": 5,
+     "cpu_seconds": 0.19699788093566895,
+     "positions": 3981
+    },
+    "4": {
+     "classes": 7,
+     "cpu_seconds": 0.3166239261627197,
+     "positions": 5682
+    }
+   }
+  },
+  "5": {
+   "classes": 53,
+   "max_depth": 14,
+   "max_limit": 6,
+   "deeper_than_limit": 45,
+   "max_size": 16748,
+   "tree_nodes": 67687,
+   "positions": 3836112,
+   "cpu_seconds": 701.8,
+   "leaves": {
+    "W1": 3929,
+    "W4": 15584,
+    "W2": 1325,
+    "W2r": 3022,
+    "W3": 1703
+   },
+   "by_k": {
+    "1": {
+     "classes": 1,
+     "cpu_seconds": 0.0,
+     "positions": 1
+    },
+    "2": {
+     "classes": 2,
+     "cpu_seconds": 0.0020003318786621094,
+     "positions": 2
+    },
+    "3": {
+     "classes": 10,
+     "cpu_seconds": 0.23964929580688477,
+     "positions": 2495
+    },
+    "4": {
+     "classes": 18,
+     "cpu_seconds": 228.78430104255676,
+     "positions": 1455223
+    },
+    "5": {
+     "classes": 22,
+     "cpu_seconds": 472.81559586524963,
+     "positions": 2378391
+    }
+   }
+  },
+  "6": {
+   "classes": 235,
+   "max_depth": 23,
+   "max_limit": 9,
+   "deeper_than_limit": 224,
+   "max_size": 334995,
+   "tree_nodes": 1594203,
+   "positions": 6424203139,
+   "cpu_seconds": 599758.4,
+   "leaves": {
+    "W1": 87340,
+    "W4": 379714,
+    "W2": 35650,
+    "W2r": 46534,
+    "W3": 38703
+   },
+   "by_k": {
+    "1": {
+     "classes": 1,
+     "cpu_seconds": 0.00016117095947265625,
+     "positions": 1
+    },
+    "2": {
+     "classes": 3,
+     "cpu_seconds": 0.0021507740020751953,
+     "positions": 14
+    },
+    "3": {
+     "classes": 15,
+     "cpu_seconds": 0.4860072135925293,
+     "positions": 5597
+    },
+    "4": {
+     "classes": 47,
+     "cpu_seconds": 478.09411215782166,
+     "positions": 5287667
+    },
+    "5": {
+     "classes": 87,
+     "cpu_seconds": 491318.433044672,
+     "positions": 5850441356
+    },
+    "6": {
+     "classes": 82,
+     "cpu_seconds": 107961.41491961479,
+     "positions": 568468504
+    }
+   }
+  }
+ },
+ "n6_time": {
+  "total_cpu_hours": 166.6,
+  "top5_share": 0.64,
+  "top10_share": 0.844,
+  "median_seconds": 7.33,
+  "under_1min": 148,
+  "over_1h": 18,
+  "over_10h": 7,
+  "split": [
+   {
+    "k": 5,
+    "idx": 37,
+    "jobs": 3920,
+    "cpu_hours": 0.26,
+    "positions": 9538492,
+    "depth": 14,
+    "limit": 8,
+    "size": 45764
+   },
+   {
+    "k": 5,
+    "idx": 47,
+    "jobs": 875,
+    "cpu_hours": 0.06,
+    "positions": 2120713,
+    "depth": 12,
+    "limit": 8,
+    "size": 4703
+   },
+   {
+    "k": 5,
+    "idx": 83,
+    "jobs": 875,
+    "cpu_hours": 3.34,
+    "positions": 44145899,
+    "depth": 21,
+    "limit": 9,
+    "size": 16457
+   },
+   {
+    "k": 6,
+    "idx": 68,
+    "jobs": 100,
+    "cpu_hours": 6.4,
+    "positions": 71612793,
+    "depth": 23,
+    "limit": 9,
+    "size": 27161
+   }
+  ],
+  "slowest": {
+   "k": 5,
+   "idx": 33,
+   "cpu_hours": 50.6,
+   "positions": 2629394347
+  }
+ },
+ "pairbot": {
+  "run_pb1_fsync": {
+   "classes": 2,
+   "resolved": 2,
+   "max_depth": 2,
+   "max_limit": 2,
+   "max_size": 9,
+   "positions": 22,
+   "cpu_seconds": 0.0,
+   "leaves": {
+    "W1": 4,
+    "W2": 1,
+    "W2r": 1
+   }
+  },
+  "run_pb2_fsync": {
+   "classes": 16,
+   "resolved": 16,
+   "max_depth": 6,
+   "max_limit": 6,
+   "max_size": 1512,
+   "positions": 3928,
+   "cpu_seconds": 0.13,
+   "leaves": {
+    "W1": 520,
+    "W2": 730,
+    "W4": 239,
+    "W2r": 145
+   }
+  },
+  "run_pb2_ssync": {
+   "classes": 16,
+   "resolved": 16,
+   "max_depth": 5,
+   "max_limit": 5,
+   "max_size": 556,
+   "positions": 15841,
+   "cpu_seconds": 0.49,
+   "leaves": {
+    "W1": 196,
+    "W2": 221,
+    "W2r": 75,
+    "W4": 115
+   }
+  }
+ },
+ "gathering": {
+  "configs": 3652,
+  "rules": 75,
+  "rounds_max": 161,
+  "rounds_min": 0,
+  "rounds_mean": 61.6,
+  "rounds_median": 56.0,
+  "moves_mean": 115.7,
+  "moves_max": 384,
+  "moves_min": 0,
+  "rules_used": 75,
+  "least_used_rule_configs": 2,
+  "most_used_rule_configs": 3649,
+  "by_diameter": {
+   "2": {
+    "count": 1,
+    "mean": 0,
+    "min": 0,
+    "max": 0
+   },
+   "3": {
+    "count": 628,
+    "mean": 58.04,
+    "min": 5,
+    "max": 159
+   },
+   "4": {
+    "count": 1814,
+    "mean": 61.45,
+    "min": 5,
+    "max": 161
+   },
+   "5": {
+    "count": 1020,
+    "mean": 64.1,
+    "min": 12,
+    "max": 161
+   },
+   "6": {
+    "count": 189,
+    "mean": 61.69,
+    "min": 23,
+    "max": 159
+   }
+  },
+  "max_mult": 2,
+  "disconnected_rounds": 0,
+  "conflicts": 0
+ }
+}

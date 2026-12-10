@@ -1,0 +1,17 @@
+=== start 2026-10-26 13:51:57 n=4 maxdepth=10 workers=4 fail_memo=True
+[1/15] k=4 #  0 [[0, 0], [0, 1], [0, 2], [0, 3]]: depth 2, cert 38, leaves {'W1': 2, 'W2r': 1, 'W4': 11, 'W2': 1}, 176 nodes, 0.0s (elapsed 0s)
+[2/15] k=4 #  1 [[0, 0], [0, 1], [0, 2], [1, -1]]: depth 2, cert 38, leaves {'W1': 2, 'W2r': 1, 'W4': 11, 'W2': 1}, 190 nodes, 0.0s (elapsed 0s)
+[3/15] k=4 #  3 [[0, 0], [0, 1], [1, -2], [1, -1]]: depth 2, cert 35, leaves {'W1': 2, 'W2r': 1, 'W4': 9, 'W2': 1}, 109 nodes, 0.0s (elapsed 0s)
+[4/15] k=4 #  4 [[0, 0], [0, 1], [1, -1], [1, 0]]: depth 1, cert 63, leaves {'W1': 4, 'W4': 16, 'W2': 3, 'W2r': 1}, 45 nodes, 0.0s (elapsed 0s)
+[5/15] k=3 #  0 [[0, 0], [0, 0], [0, 1], [0, 2]]: depth 3, cert 78, leaves {'W1': 4, 'W2': 4, 'W4': 20, 'W2r': 1, 'W3': 1}, 579 nodes, 0.0s (elapsed 0s)
+[6/15] k=3 #  1 [[0, 0], [0, 0], [0, 1], [1, -1]]: depth 1, cert 35, leaves {'W1': 3, 'W4': 8, 'W2r': 1, 'W2': 1, 'W3': 1}, 35 nodes, 0.0s (elapsed 0s)
+[7/15] k=4 #  5 [[0, 0], [0, 1], [1, -1], [1, 1]]: depth 2, cert 98, leaves {'W1': 3, 'W4': 34, 'W2': 4, 'W2r': 1}, 1228 nodes, 0.1s (elapsed 0s)
+[8/15] k=4 #  6 [[0, 0], [1, -2], [1, -1], [2, -1]]: depth 2, cert 21, leaves {'W1': 2, 'W2r': 1, 'W4': 4, 'W3': 1}, 1448 nodes, 0.1s (elapsed 0s)
+[9/15] k=3 #  4 [[0, 0], [0, 1], [0, 1], [0, 2]]: depth 1, cert 21, leaves {'W1': 2, 'W2r': 1, 'W4': 4, 'W3': 1}, 21 nodes, 0.0s (elapsed 0s)
+[10/15] k=2 #  0 [[0, 0], [0, 0], [0, 0], [0, 1]]: depth 2, cert 43, leaves {'W1': 4, 'W2r': 4, 'W4': 5, 'W3': 3}, 50 nodes, 0.0s (elapsed 0s)
+[11/15] k=2 #  1 [[0, 0], [0, 0], [0, 1], [0, 1]]: depth 1, cert 11, leaves {'W1': 1, 'W4': 3, 'W2': 1}, 1 nodes, 0.0s (elapsed 0s)
+[12/15] k=1 #  0 [[0, 0], [0, 0], [0, 0], [0, 0]]: depth 1, cert 5, leaves {'W1': 1, 'W3': 1}, 1 nodes, 0.0s (elapsed 0s)
+[13/15] k=3 #  2 [[0, 0], [0, 0], [0, 1], [1, 0]]: depth 3, cert 189, leaves {'W1': 13, 'W4': 39, 'W2': 8, 'W3': 6, 'W2r': 6}, 1502 nodes, 0.1s (elapsed 0s)
+[14/15] k=4 #  2 [[0, 0], [0, 1], [0, 2], [1, 0]]: depth 4, cert 576, leaves {'W1': 43, 'W4': 112, 'W2': 7, 'W2r': 30, 'W3': 22}, 2486 nodes, 0.1s (elapsed 0s)
+[15/15] k=3 #  3 [[0, 0], [0, 0], [0, 1], [1, 1]]: depth 4, cert 182, leaves {'W1': 10, 'W2': 8, 'W4': 41, 'W2r': 7, 'W3': 4}, 1844 nodes, 0.1s (elapsed 0s)
+=== finished 2026-10-26 13:51:57: 15 classes in 0s, 0 unresolved

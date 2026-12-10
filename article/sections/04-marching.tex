@@ -1,0 +1,285 @@
+%% =================================================================
+%% Section IV: Perpetual marching by three pairbots
+%% =================================================================
+\section{Perpetual Marching by Three Pairbots}
+\label{sec:marching}
+
+In this section and the next, the robots have \emph{no geometric
+agreement}: they agree neither on directions nor on chirality, and
+their frames may change at every activation.
+The visibility range is~$1$ and multiplicity detection is weak.
+
+\subsection{The Perpetual Marching Problem}
+\label{sec:marching-def}
+
+For a configuration $\CC$ and a vector $\delta\in\ZZ^2$, $\CC+\delta$
+denotes the configuration obtained by translating every robot by
+$\delta$.
+
+\begin{definition}[Marching execution]
+\label{def:marching-exec}
+An execution $\CC_0,\CC_1,\ldots$ is a \emph{marching execution with
+period $t\ge 1$ and displacement $D\in\ZZ^2\setminus\{(0,0)\}$} if it
+is infinite, every $\CC_i$ is connected, and $\CC_{i+t}=\CC_i+D$ for
+every $i\ge 0$.
+\end{definition}
+
+In a marching execution the robots advance by $D$ every $t$ steps: they
+move infinitely far in a fixed direction at a constant average speed,
+and the formation keeps its shape and stays connected.
+Steps, not rounds, are counted, because a scheduler may activate robots
+whose rule is a null move arbitrarily often.
+Movements that progress but slow down, such as an exploration that
+keeps enlarging its range or a back-and-forth movement, are not
+marching executions, whereas straight and zigzag paths at a constant
+speed are (Fig.~\ref{fig:pmex}).
+
+\begin{figure}[t]
+  \centering
+  \subfloat[]{\includegraphics[width=0.47\columnwidth]{pm-ex1.pdf}}
+  \hfil
+  \subfloat[]{\includegraphics[width=0.47\columnwidth]{pm-ex2.pdf}}\\
+  \subfloat[]{\includegraphics[width=0.9\columnwidth]{pm-ex3-crop.pdf}}\\
+  \subfloat[]{\includegraphics[width=0.9\columnwidth]{pm-ex4-crop.pdf}}
+  \caption{Movements that are not marching executions, (a) expanding
+    exploration and (b) back-and-forth movement, and marching
+    executions, (c) a straight path and (d) a zigzag path at a constant
+    speed.}
+  \label{fig:pmex}
+\end{figure}
+
+\begin{definition}[Perpetual marching problem]
+\label{def:pm}
+An algorithm $\Al$ \emph{solves the perpetual marching problem from a
+configuration $\CC_{init}$} under a scheduler model if there exist $t$
+and $D$ such that every execution of $\Al$ from $\CC_{init}$ under that
+model is a marching execution with period $t$ and displacement $D$.
+\end{definition}
+
+The designer of the algorithm thus chooses the initial configuration,
+which is natural for marching, but the algorithm must then work against
+every fair scheduler, every choice of frames, and every choice of
+exclusive moves.
+
+With total agreement the problem is trivial: every robot moves east.
+Without agreement, a robot cannot distinguish a direction from its
+mirror image unless its view breaks the symmetry.
+Under full synchrony, three \LCM\ robots are nevertheless enough.
+
+\begin{proposition}
+\label{prop:fsync3}
+Under the $\FSYNC$ scheduler, three \LCM\ robots with visibility
+range~$1$, weak multiplicity detection, and no geometric agreement
+solve the perpetual marching problem with period~$1$.
+\end{proposition}
+
+\begin{proof}
+Let $\CC_{init}$ consist of one robot at $u$ and two robots at an
+adjacent point $v$, and let the algorithm be: \emph{if exactly one
+adjacent point is occupied and it holds two robots, move there; if
+exactly one adjacent point is occupied and it holds one robot, move to
+the point opposite to it; otherwise stay.}
+Each of the two views has a single reflection symmetry, whose axis
+passes through the destination, so by~\eqref{eq:dest} the destinations
+are unique whatever the frames are.
+In every round the single robot moves to $v$ and the two robots move
+to $v+(v-u)$, which translates the configuration by $D=v-u$ and keeps
+it connected.
+\end{proof}
+
+This algorithm fails under $\SSYNC$: if only the single robot is
+activated it joins the other two, all views become fully symmetric, and
+the adversary moves the three robots back and forth forever.
+Section~\ref{sec:lower} shows that this is not a weakness of this
+particular algorithm.
+
+\subsection{A Seven-Rule Algorithm for Three Pairbots}
+\label{sec:permarching}
+
+The algorithm uses three \PR s.
+Its initial configuration $\CC_{init}$ (Fig.~\ref{fig:c-init})
+consists of a \SH\ \PR\ $A$ at $(0,0)$, a \LN\ \PR\ $L$ at $(1,0)$ and
+$(2,0)$, and a \SH\ \PR\ $B$ at $(2,-1)$; the names are used only in
+the analysis.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[scale=4.2]{Config_i.pdf}
+  \caption{The initial configuration $\CC_{init}$ of the marching
+    algorithm: two \SH\ \PR s and one \LN\ \PR.}
+  \label{fig:c-init}
+\end{figure}
+
+The seven rules are given in Algorithm~\ref{alg:pmarching} and drawn in
+Fig.~\ref{fig:pmalg}.
+In a rule, $\bud$ is the label of the \bd\ of the executing robot, and
+$\chk(\mathbf{L},\nr)$ is true if every point labeled by an element of
+$\mathbf{L}\subseteq\Labels$ holds exactly $\nr$ robots, where $\nr=2$
+means ``two or more.''
+Since the robots have no agreement, a rule is read \emph{up to
+isometry}: a robot executes a rule if its view satisfies the condition
+in \emph{some} frame, and moves to the point labeled by the action in
+that frame.
+
+\begin{algorithm*}[t]
+  \caption{Perpetual marching by three \PR s without geometric
+    agreement. $\bud$: label of the point of the \bd;
+    $\chk(\mathbf{L},\nr)$: every point labeled in $\mathbf{L}$ holds
+    exactly $\nr$ robots ($2$ = two or more); $\move(\ell_x)$: move to
+    the point labeled $\ell_x$. Each rule applies in any local frame in
+    which its condition holds.}
+  \label{alg:pmarching}
+  \begin{algorithmic}
+    \small
+    \State Rule 1: $\bud=\ell_0 \land \chk(\{\ell_2,\ell_3,\ell_4,\ell_5,\ell_6\},0) \land \chk(\ell_1,1) \to \move(\ell_1)$
+    \State Rule 2: $\bud=\ell_0 \land \chk(\{\ell_1,\ell_2,\ell_3,\ell_4\},0) \land \chk(\ell_5,2) \land \chk(\ell_6,1) \to \move(\ell_1)$
+    \State Rule 3: $\bud=\ell_1 \land \chk(\{\ell_2,\ell_3,\ell_4\},0) \land \chk(\{\ell_0,\ell_1,\ell_6\},1) \land \chk(\ell_5,2) \to \move(\ell_1)$
+    \State Rule 4: $\bud=\ell_1 \land \chk(\{\ell_2,\ell_3,\ell_5,\ell_6\},0) \land \chk(\{\ell_0,\ell_1\},2) \land \chk(\ell_4,1) \to \move(\ell_1)$
+    \State Rule 5: $\bud=\ell_1 \land \chk(\{\ell_2,\ell_3,\ell_4,\ell_5,\ell_6\},0) \land \chk(\{\ell_0,\ell_1\},1) \to \move(\ell_1)$
+    \State Rule 6: $\bud=\ell_0 \land \chk(\{\ell_1,\ell_3,\ell_5,\ell_6\},0) \land \chk(\ell_2,1) \land \chk(\ell_4,2) \to \move(\ell_1)$
+    \State Rule 7: $\bud=\ell_2 \land \chk(\{\ell_3,\ell_5,\ell_6\},0) \land \chk(\{\ell_1,\ell_2\},1) \land \chk(\{\ell_0,\ell_4\},2) \to \move(\ell_2)$
+  \end{algorithmic}
+\end{algorithm*}
+
+%% The pictures are generated from the rules of Algorithm 1 above:
+%%   python tools/gen_marching_figure.py
+%% (the earlier hand-drawn pictures are figures/rule1.pdf ... rule7.pdf)
+\begin{figure*}[t]
+  \centering
+  \input{sections/gen-marching-rules}
+  \caption{Graphical representation of Algorithm~\ref{alg:pmarching},
+    each rule drawn in one local frame. The thick circle is the
+    executing robot, $\ell_1$ is the point on its right, and the labels
+    proceed clockwise. A rule applies to a robot if its \bd\ is at the
+    black point (the center for a \SH\ \PR) and every numbered point
+    holds the given number of robots ($2$: two or more). The arrow is
+    the destination. Rules apply in any local frame (rotated or
+    reflected).}
+  \label{fig:pmalg}
+\end{figure*}
+
+
+\begin{lemma}
+\label{lem:unique-dest}
+For every rule of Algorithm~\ref{alg:pmarching} and every view, the set
+of destinations consistent with the rule is empty or a singleton.
+\end{lemma}
+
+\begin{proof}
+If the condition of a rule holds in two frames $g$ and $g'$, then
+$s=g^{-1}g'$ maps the condition to itself, and the two destinations
+coincide iff $s$ fixes the action label.
+The conditions of Rules~1, 4, and~5 are invariant only under the
+identity and the reflection in the axis through $\ell_1$, which fixes
+the action $\ell_1$.
+The conditions of Rules~2, 3, 6, and~7 contain neighbors with different
+multiplicities (or a neighbor and the \bd) in positions that are not
+symmetric, so only the identity preserves them.
+\end{proof}
+
+Fig.~\ref{fig:exalg} and Table~\ref{tab:march-exec} show the execution
+from $\CC_{init}$.
+A \SH\ \PR\ at $p$ is written $[p]$ and a \LN\ \PR\ at $p,q$ is written
+$[p,q]$.
+In $\CC_0$ only the robots of $A$ satisfy a rule (Rule~1), and one of
+them moves onto the left robot of $L$.
+Then $B$ stretches to the right (Rule~2) and contracts (Rule~3), so
+that it has advanced by one point; $B$ stretches onto the right robot
+of $L$ (Rule~1), the left robot of $L$ joins its \bd\ (Rule~4), the
+left robot of $A$ joins its \bd\ (Rule~5), $L$ stretches to the right
+(Rule~6), and the robot of $B$ that shares its point with $L$ returns
+to its \bd\ (Rule~7).
+The resulting configuration is $\CC_8=\CC_0+(1,0)$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{moving.pdf}
+  \caption{Execution of Algorithm~\ref{alg:pmarching} from
+    $\CC_{init}$. The white robot moves next, and the number on each
+    arrow is the rule applied.}
+  \label{fig:exalg}
+\end{figure}
+
+\begin{table*}[t]
+  \centering
+  \caption{The execution of Algorithm~\ref{alg:pmarching} from
+    $\CC_{init}$. In every configuration exactly one \PR\ is enabled.}
+  \label{tab:march-exec}
+  \footnotesize
+  \begin{tabular}{@{}clllll@{}}
+    \toprule
+    $i$ & \PR\ $A$ & \PR\ $L$ & \PR\ $B$ & Enabled \PR\ (rule) & Move \\
+    \midrule
+    0 & $[(0,0)]$ & $[(1,0),(2,0)]$ & $[(2,-1)]$ & $A$ (Rule~1) & $(0,0)\to(1,0)$ \\
+    1 & $[(0,0),(1,0)]$ & $[(1,0),(2,0)]$ & $[(2,-1)]$ & $B$ (Rule~2) & $(2,-1)\to(3,-1)$ \\
+    2 & $[(0,0),(1,0)]$ & $[(1,0),(2,0)]$ & $[(2,-1),(3,-1)]$ & $B$ (Rule~3) & $(2,-1)\to(3,-1)$ \\
+    3 & $[(0,0),(1,0)]$ & $[(1,0),(2,0)]$ & $[(3,-1)]$ & $B$ (Rule~1) & $(3,-1)\to(2,0)$ \\
+    4 & $[(0,0),(1,0)]$ & $[(1,0),(2,0)]$ & $[(2,0),(3,-1)]$ & $L$ (Rule~4) & $(1,0)\to(2,0)$ \\
+    5 & $[(0,0),(1,0)]$ & $[(2,0)]$ & $[(2,0),(3,-1)]$ & $A$ (Rule~5) & $(0,0)\to(1,0)$ \\
+    6 & $[(1,0)]$ & $[(2,0)]$ & $[(2,0),(3,-1)]$ & $L$ (Rule~6) & $(2,0)\to(3,0)$ \\
+    7 & $[(1,0)]$ & $[(2,0),(3,0)]$ & $[(2,0),(3,-1)]$ & $B$ (Rule~7) & $(2,0)\to(3,-1)$ \\
+    8 & $[(1,0)]$ & $[(2,0),(3,0)]$ & $[(3,-1)]$ & \multicolumn{2}{l}{$=\CC_0+(1,0)$} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{lemma}
+\label{lem:forced}
+In each configuration $\CC_i$, $0\le i\le 7$, of
+Table~\ref{tab:march-exec}, exactly one \PR\ contains a robot whose view
+satisfies a rule of Algorithm~\ref{alg:pmarching}; the destination of
+that robot is unique, and if the \PR\ is \SH, both of its robots have
+the same destination.
+All eight configurations are connected.
+\end{lemma}
+
+\begin{proof}
+By inspection of the eight configurations against the seven rules,
+using Lemma~\ref{lem:unique-dest}; the enabled \PR, the rule, and the
+move are listed in Table~\ref{tab:march-exec}.
+The inspection is also carried out mechanically by a script of the
+accompanying repository, which evaluates all rules in all twelve frames
+for every robot of every configuration (Section~\ref{sec:res-sanity}).
+\end{proof}
+
+\begin{theorem}
+\label{thm:marching}
+Algorithm~\ref{alg:pmarching} solves the perpetual marching problem from
+$\CC_{init}$ by three \PR s with visibility range~$1$, weak multiplicity
+detection, and no geometric agreement under an $\ASYNC$ scheduler, with
+period $t=8$ and displacement $D=(1,0)$.
+\end{theorem}
+
+\begin{proof}
+Consider any execution from $\CC_0=\CC_{init}$ under a fair $\ASYNC$
+scheduler with arbitrary frames and arbitrary exclusive moves.
+We claim that the $i$th step leads from $\CC_{i-1}$ to $\CC_i$ for
+$1\le i\le 8$, with $\CC_8=\CC_0+(1,0)$.
+By Lemma~\ref{lem:forced}, exactly one \PR\ $P$ is enabled in
+$\CC_{i-1}$.
+Every robot outside $P$ computes a null move from any snapshot of
+$\CC_{i-1}$, whatever its frame.
+A robot of $P$ that takes its snapshot in $\CC_{i-1}$ computes the
+unique destination of Table~\ref{tab:march-exec}; if $P$ is \SH, both
+robots compute it and exactly one moves by the exclusive move, and if
+$P$ is \LN, only one robot is enabled.
+No robot can move after $\CC_{i-1}$ is reached on the basis of an older
+snapshot: the robots outside the \PR\ that produced $\CC_{i-1}$ computed
+null moves in the previous configuration, and within that \PR\ the
+exclusive move allows only the move that produced $\CC_{i-1}$.
+Hence the first non-null move after $\CC_{i-1}$ is the move of the
+table, and by fairness it occurs.
+Since the rules are invariant under isometries and $\CC_8$ is a
+translate of $\CC_0$, the eight steps repeat forever, so
+$\CC_{i+8}=\CC_i+(1,0)$ for all $i$, and all configurations are
+connected by Lemma~\ref{lem:forced}.
+\end{proof}
+
+The execution is the same for every scheduler and every choice of
+frames: the only freedom of the adversary is which robot of a \SH\ \PR\
+performs the exclusive move, and this is invisible because the robots
+are anonymous.
+In other words, the algorithm turns an asynchronous system into a
+sequential one by keeping exactly one unit enabled at any time, a
+design that relies on the fact that a stretched pair records, through
+the position of the \bd, that a move is in progress.

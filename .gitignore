@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# outputs of new runs (examples of the README)
+/out_*/
+/out_*.json
+/split_*/
