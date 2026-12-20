@@ -22,6 +22,9 @@ until no robot is enabled; the script checks that
   * no robot matches two rules with different actions,
   * in a long pairbot at most one robot is enabled per round (otherwise
     the exclusive move would make the execution non-deterministic),
+  * no edge collision occurs: no two robots traverse the same edge in
+    opposite directions in a round (node collisions, i.e. several robots
+    at one point, are allowed and are counted),
   * the execution terminates (no repeated configuration, bounded length),
   * the final configuration is a hexagon (a point and its six neighbours)
     with one short pairbot on each point,
@@ -238,6 +241,13 @@ def simulate(cfg0, rules, maxrounds=5000, last_wins=False, stats=None):
                 final[a] = moves[a]
             elif b in moves:
                 final[b] = moves[b]
+        # edge collision: two robots traverse the same edge in opposite
+        # directions in this round (not allowed)
+        traversed = {(cfg[r], (cfg[r][0] + d[0], cfg[r][1] + d[1])) for r, d in final.items()}
+        if any((q, p) in traversed for p, q in traversed):
+            problems.append(('edge-collision', rounds))
+            if stats is not None:
+                stats['edge_collisions'] = stats.get('edge_collisions', 0) + 1
         for r, d in final.items():
             cfg[r] = (cfg[r][0] + d[0], cfg[r][1] + d[1])
         rounds += 1
@@ -247,6 +257,13 @@ def simulate(cfg0, rules, maxrounds=5000, last_wins=False, stats=None):
             if not connected(cnt2):
                 stats['disconnected_rounds'] = stats.get('disconnected_rounds', 0) + 1
             stats['moves'] = stats.get('moves', 0) + len(final)
+            # node collisions between different pairbots (allowed): rounds
+            # after which some point holds robots of two pairbots
+            owners = {}
+            for r, p in enumerate(cfg):
+                owners.setdefault(p, set()).add(r // 2)
+            if any(len(o) > 1 for o in owners.values()):
+                stats['shared_rounds'] = stats.get('shared_rounds', 0) + 1
         key = canon(cfg)
         if key in seen:
             problems.append(('cycle', rounds))
@@ -301,12 +318,15 @@ def main():
     bad = []
     stats = {}
     moves = []                    # robot moves of each successful execution
+    shared_execs = 0              # executions in which two pairbots share a point
     for idx, pts in enumerate(inits):
         cfg0 = []
         for p in pts:
             cfg0 += [p, p]
         moves_before = stats.get('moves', 0)
+        shared_before = stats.get('shared_rounds', 0)
         rounds, goal, cfg, problems = simulate(cfg0, rules, last_wins=args.last_wins, stats=stats)
+        shared_execs += stats.get('shared_rounds', 0) > shared_before
         if goal and not problems:
             ok += 1
             maxr = max(maxr, rounds)
@@ -325,6 +345,10 @@ def main():
         print(f"robot moves per execution: mean {sum(moves)/len(moves):.1f}, max {max(moves)}")
     print(f"max robots at a point during any execution: {stats.get('max_mult')}; "
           f"rounds with a disconnected configuration: {stats.get('disconnected_rounds', 0)}")
+    print(f"rounds with an edge collision (two robots traverse an edge in opposite directions): "
+          f"{stats.get('edge_collisions', 0)}")
+    print(f"node collisions between different pairbots (allowed): a point holds robots of two pairbots "
+          f"in {shared_execs} executions, after {stats.get('shared_rounds', 0)} rounds in total")
     used = stats.get('used', set())
     print(f"rules used: {len(used)} of {len(rules)}; never used: {sorted(set(no for no, _, _, _ in rules) - used)}")
     print(f"robots that matched rules with different actions (all rounds): {stats.get('conflicts', 0)}; "

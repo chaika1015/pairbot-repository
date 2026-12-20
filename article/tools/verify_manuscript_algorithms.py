@@ -394,11 +394,14 @@ def verify_gathering(rules):
     used = set()
     max_mult = 0
     two_rules = 0            # rounds in which a robot matched two rules
+    shared_rounds = 0        # rounds after which two pairbots share a point
+    shared_execs = 0         # executions with such a round
     bad = []
     for pts in inits:
         cfg = tuple(p for p in pts for _ in (0, 1))
         seen = {shape(cfg)}
         rounds = moves = 0
+        shared = False
         why = None
         while True:
             cnt = counts(cfg)
@@ -433,9 +436,21 @@ def verify_gathering(rules):
                 if not is_hexagon(cfg):
                     why = "stops in a configuration that is not a goal"
                 break
+            # edge collision: two robots traverse an edge in opposite directions
+            crossed = {(cfg[r], new[r]) for r in range(14) if new[r] != cfg[r]}
+            if any((q, p) in crossed for p, q in crossed):
+                why = "an edge collision"
+                break
             cfg = tuple(new)
             rounds += 1
             moves += moved
+            # node collisions between different pairbots are allowed; count them
+            owners = {}
+            for r, p in enumerate(cfg):
+                owners.setdefault(p, set()).add(r // 2)
+            if any(len(o) > 1 for o in owners.values()):
+                shared_rounds += 1
+                shared = True
             s = shape(cfg)
             if s in seen:
                 why = "a configuration repeats"
@@ -444,6 +459,7 @@ def verify_gathering(rules):
             if rounds > 5000:
                 why = "more than 5000 rounds"
                 break
+        shared_execs += shared
         if why:
             bad.append((pts, why, rounds))
         else:
@@ -463,6 +479,10 @@ def verify_gathering(rules):
           if not bad else "   (see the failures below)")
     print("   rounds with a disconnected configuration: 0"
           if not bad else "   (see the failures below)")
+    print("   rounds with an edge collision: 0"
+          if not bad else "   (see the failures below)")
+    print(f"   executions / rounds in which a point holds robots of two pairbots: "
+          f"{shared_execs} / {shared_rounds}")
     print(f"   maximum number of robots at one point: {max_mult}")
     print(f"   rules used in at least one execution: {len(used)} of {len(rules)}")
     for pts, why, rounds in bad[:10]:

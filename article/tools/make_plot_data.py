@@ -196,6 +196,10 @@ for pts in inits:
     allstats['max_mult'] = max(allstats.get('max_mult', 0), st.get('max_mult', 0))
     allstats['disconnected_rounds'] = allstats.get('disconnected_rounds', 0) + st.get('disconnected_rounds', 0)
     allstats['conflicts'] = allstats.get('conflicts', 0) + st.get('conflicts', 0)
+    allstats['edge_collisions'] = allstats.get('edge_collisions', 0) + st.get('edge_collisions', 0)
+    allstats['shared_point_rounds'] = allstats.get('shared_point_rounds', 0) + st.get('shared_rounds', 0)
+    allstats['shared_point_executions'] = (allstats.get('shared_point_executions', 0)
+                                           + (st.get('shared_rounds', 0) > 0))
 
 rounds = sorted(r for r, _, _ in per)
 moves = [m for _, m, _ in per]
@@ -212,7 +216,7 @@ for dm in sorted({d for _, _, d in per}):
 write('gather_diam.dat', ['diam', 'count', 'mean', 'min', 'max', 'median'], rows)
 stats['gathering'] = {
     'configs': len(inits), 'rules': len(rules),
-    'rounds_max': max(rounds), 'rounds_min': min(rounds),
+    'rounds_max': max(rounds), 'rounds_min': min(rounds), 'rounds_total': sum(rounds),
     'rounds_mean': round(statistics.mean(rounds), 1), 'rounds_median': statistics.median(rounds),
     'moves_mean': round(statistics.mean(moves), 1), 'moves_max': max(moves), 'moves_min': min(moves),
     'rules_used': len(rule_use), 'least_used_rule_configs': min(rule_use.values()),

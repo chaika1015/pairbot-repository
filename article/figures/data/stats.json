@@ -328,6 +328,7 @@
   "rules": 75,
   "rounds_max": 161,
   "rounds_min": 0,
+  "rounds_total": 224961,
   "rounds_mean": 61.6,
   "rounds_median": 56.0,
   "moves_mean": 115.7,
@@ -370,6 +371,9 @@
   },
   "max_mult": 2,
   "disconnected_rounds": 0,
-  "conflicts": 0
+  "conflicts": 0,
+  "edge_collisions": 0,
+  "shared_point_rounds": 26300,
+  "shared_point_executions": 3651
  }
 }

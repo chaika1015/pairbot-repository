@@ -664,6 +664,12 @@ robot are determined in the configuration at the beginning of the round.
 
 All moves are applied simultaneously.
 
+**Collisions.** A node collision (several robots at one point) is allowed. An
+edge collision is an error: a round in which one robot moves from a point p
+to an adjacent point q and another robot moves from q to p, so that the two
+robots traverse the same edge in opposite directions. A robot that moves to a
+point that another robot leaves for a third point is not an edge collision.
+
 **End of an execution.** The simulation of an initial configuration stops when
 no rule applies to any robot; when the configuration, as a multiset of
 unordered pairs of points up to translation, has occurred before in the
@@ -679,7 +685,11 @@ adjacent to the other six.
 **Records.** The programs record the number of rounds and of robot moves of
 each execution, the rules used, the largest number of robots at a point (over
 all configurations of all executions, the initial and final ones included),
-and the rounds after which the set of occupied points is disconnected. The
+and the rounds after which the set of occupied points is disconnected. They
+also record the rounds with an edge collision and, as a statistic of the
+node collisions between different pairbots, the rounds after which some
+point holds robots of two different pairbots and the executions that contain
+such a round. The
 number of rounds in which a robot matches two rules with the same destination
 (Section 6) counts the pairs of an execution and a round in which this
 happens.
@@ -802,6 +812,9 @@ below, which were computed without caches, the two numbers coincide.
 | Rounds in which a robot matches two rules with the same destination | 183 (Rules 8 and 43, or Rules 10 and 45) |
 | Rounds in which both robots of a long pairbot have an applicable rule | 0 |
 | Rounds after which the configuration is disconnected | 0 |
+| Rounds with an edge collision | 0 |
+| Executions in which some point holds robots of two different pairbots | 3,651 (all but the one that starts from the hexagon) |
+| Rounds after which some point holds robots of two different pairbots | 26,300 of 224,961 |
 | Largest number of robots at a point | 2 |
 | Rules used in at least one execution | 75 of 75 |
 

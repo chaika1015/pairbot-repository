@@ -36,15 +36,12 @@ speed are (Fig.~\ref{fig:pmex}).
 
 \begin{figure}[t]
   \centering
-  \subfloat[]{\includegraphics[width=0.47\columnwidth]{pm-ex1.pdf}}
-  \hfil
-  \subfloat[]{\includegraphics[width=0.47\columnwidth]{pm-ex2.pdf}}\\
-  \subfloat[]{\includegraphics[width=0.9\columnwidth]{pm-ex3-crop.pdf}}\\
-  \subfloat[]{\includegraphics[width=0.9\columnwidth]{pm-ex4-crop.pdf}}
+  \input{sections/fig-pmex}
   \caption{Movements that are not marching executions, (a) expanding
-    exploration and (b) back-and-forth movement, and marching
+    exploration and (b) back-and-forth movement on a line with a
+    growing range (the passes are drawn apart), and marching
     executions, (c) a straight path and (d) a zigzag path at a constant
-    speed.}
+    speed. The dashed line is the path of the robots.}
   \label{fig:pmex}
 \end{figure}
 
@@ -84,7 +81,8 @@ passes through the destination, so by~\eqref{eq:dest} the destinations
 are unique whatever the frames are.
 In every round the single robot moves to $v$ and the two robots move
 to $v+(v-u)$, which translates the configuration by $D=v-u$ and keeps
-it connected.
+it connected; all robots move in the same direction, so no edge
+collision occurs.
 \end{proof}
 
 This algorithm fails under $\SSYNC$: if only the single robot is
@@ -104,9 +102,9 @@ the analysis.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[scale=4.2]{Config_i.pdf}
+  \input{sections/fig-cinit}
   \caption{The initial configuration $\CC_{init}$ of the marching
-    algorithm: two \SH\ \PR s and one \LN\ \PR.}
+    algorithm: two \SH\ \PR s, $A$ and $B$, and one \LN\ \PR, $L$.}
   \label{fig:c-init}
 \end{figure}
 
@@ -143,7 +141,8 @@ that frame.
 
 %% The pictures are generated from the rules of Algorithm 1 above:
 %%   python tools/gen_marching_figure.py
-%% (the earlier hand-drawn pictures are figures/rule1.pdf ... rule7.pdf)
+%% (the earlier hand-drawn pictures are
+%% figures/earlier-version/rule1.pdf ... rule7.pdf)
 \begin{figure*}[t]
   \centering
   \input{sections/gen-marching-rules}
@@ -193,10 +192,11 @@ The resulting configuration is $\CC_8=\CC_0+(1,0)$.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{moving.pdf}
+  \input{sections/fig-exalg}
   \caption{Execution of Algorithm~\ref{alg:pmarching} from
-    $\CC_{init}$. The white robot moves next, and the number on each
-    arrow is the rule applied.}
+    $\CC_{init}$: the configurations $\CC_0,\ldots,\CC_8$ of
+    Table~\ref{tab:march-exec}. The white robot moves next, and the
+    number on each arrow is the rule applied.}
   \label{fig:exalg}
 \end{figure}
 
@@ -273,6 +273,7 @@ Since the rules are invariant under isometries and $\CC_8$ is a
 translate of $\CC_0$, the eight steps repeat forever, so
 $\CC_{i+8}=\CC_i+(1,0)$ for all $i$, and all configurations are
 connected by Lemma~\ref{lem:forced}.
+Every step is the move of a single robot, so no edge collision occurs.
 \end{proof}
 
 The execution is the same for every scheduler and every choice of
